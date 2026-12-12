@@ -34,6 +34,14 @@ The fix is deferred. Reproduced with the PR #6345 amd64 build above and with mem
 
 [vLLM PR #73810](https://github.com/vllm-project/vllm/pull/73810) tracks the change on `main`.
 
+**GHCR test image for PR #73828** (vLLM `v0.33.0`)
+
+```text
+ghcr.io/aliyun/kvcs/vllm:0.33.0-pr73828-b2f3382c
+```
+
+The image includes `linux/amd64` and `linux/arm64`. Both builds passed the import smoke test and mocked DummyClient initialization and batch splitting checks. [Validation run](https://github.com/aliyun/kvcachestore-sdk/actions/runs/48970165300)
+
 **Existing G49 internal test image tag** (based on vLLM `v0.33.0`)
 
 ```text
