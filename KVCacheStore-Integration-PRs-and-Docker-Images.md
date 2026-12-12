@@ -30,7 +30,7 @@ Once the key has no readable replica, a same-key `BatchPut` can report success w
 
 The fix is deferred. A memory-only OpLog restore test also reproduced the same write behavior on [upstream Mooncake `main` at `e6b51fa73`](https://github.com/kvcache-ai/Mooncake/commit/e6b51fa73d506b91af3c5ee1973975d238deb0b1). [Related Mooncake RFC #3321](https://github.com/kvcache-ai/Mooncake/issues/3321).
 
-## vLLM DummyClient
+## vLLM Images
 
 [vLLM PR #73828](https://github.com/vllm-project/vllm/pull/73828) targets `releases/v0.33.0`.
 
