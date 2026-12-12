@@ -24,9 +24,11 @@ ghcr.io/aliyun/kvcs/mooncake:pr6345-8d6d172c-kvcs0.6.0
 
 ## vLLM DummyClient
 
-vLLM PR #73810
+[vLLM PR #73828](https://github.com/vllm-project/vllm/pull/73828) targets `releases/v0.33.0`.
 
-**G49 internal test image tag** (based on vLLM `v0.33.0`)
+[vLLM PR #73810](https://github.com/vllm-project/vllm/pull/73810) tracks the change on `main`.
+
+**Existing G49 internal test image tag** (based on vLLM `v0.33.0`)
 
 ```text
 v0.33.0-dummy-client-upstream-a3584932be86
