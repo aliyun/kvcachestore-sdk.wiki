@@ -2,13 +2,7 @@ This page tracks the integration of Alibaba Cloud KVCacheStore with Mooncake and
 
 ## Docker image tag conventions
 
-- **Release builds** use `<component-version>`.
-- **PR builds** use `pr<PR-number>-<commit-prefix>`. Both values identify the component source used for the build.
-- **KVCacheStore SDK builds** append `-kvcs<libkvcs-version>` to either base tag when the image includes libkvcs. For example, `0.3.14-kvcs0.6.0` is a Mooncake release build. `pr6345-8d6d172c-kvcs0.6.0` identifies Mooncake PR #6345 at commit `8d6d172c` with libkvcs `0.6.0`.
-- **Architecture-specific tags** append a platform suffix such as `-amd64` or `-arm64`. Use the tag without that suffix when a multi-architecture image is published.
-- **Rolling builds** can use a moving tag such as `mainline` to track the component's upstream `main` branch.
-
-Set the `tag` input explicitly when dispatching a release or PR build. [Image workflows](https://github.com/aliyun/kvcachestore-sdk/actions)
+Use `<component-version>` for releases and `pr<PR-number>-<commit-prefix>` for PR builds, with optional `-kvcs<libkvcs-version>` and `-<arch>` suffixes.
 
 ## Mooncake v0.3.14
 
