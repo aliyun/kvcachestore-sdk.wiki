@@ -7,7 +7,9 @@ This page tracks the integration of Alibaba Cloud KVCacheStore with Mooncake and
 
 For example, a release tag is `0.3.14-kvcs0.6.0` and a PR build tag would be `0.3.14-pr6345-8d6d172c-kvcs0.6.0`.
 
-## Mooncake v0.3.14
+## Mooncake 
+
+### v0.3.14
 
 [Mooncake PR #6345](https://github.com/kvcache-ai/Mooncake/pull/6345)
 
@@ -22,7 +24,7 @@ ghcr.io/aliyun/kvcs/mooncake:pr6345-8d6d172c-kvcs0.6.0
 - Mountpoint selection by index in the Low Level SDK (defaults to `0`)
 - OpLog-based failover recovery and watermark-driven reclamation
 
-### Known issue with same-key refill after OpLog failover
+#### Known issue with same-key refill after OpLog failover
 
 The PR #6345 amd64 integration test reproduced this by restarting both the Mooncake Master and the RealClient that owned the L2 memory segment. The test replaced the RealClient first, then restarted the Master with OpLog enabled. OpLog recovery retained the old `COMPLETE` replica record after the original segment was lost.
 
@@ -32,9 +34,8 @@ The fix is deferred. A memory-only OpLog restore test also reproduced the same w
 
 ## vLLM Images
 
+### v0.33.0
 [vLLM PR #73828](https://github.com/vllm-project/vllm/pull/73828) targets `releases/v0.33.0`.
-
-[vLLM PR #73810](https://github.com/vllm-project/vllm/pull/73810) tracks the change on `main`.
 
 **GHCR test image for PR #73828** (vLLM `v0.33.0`)
 
@@ -47,6 +48,9 @@ The image includes `linux/amd64` and `linux/arm64`. Both builds passed the impor
 - DummyClient mode (`dummy-client`)
 - Access to DFS replicas through the local `mooncake_client`
 - Batch reads split to fit the staging buffer
+
+### main branch
+[vLLM PR #73810](https://github.com/vllm-project/vllm/pull/73810) tracks the change on `main`.
 
 ## Mooncake main (historical)
 
