@@ -42,12 +42,6 @@ ghcr.io/aliyun/kvcs/vllm:0.33.0-pr73828-b2f3382c
 
 The image includes `linux/amd64` and `linux/arm64`. Both builds passed the import smoke test and mocked DummyClient initialization and batch splitting checks. [Validation run](https://github.com/aliyun/kvcachestore-sdk/actions/runs/48970165300)
 
-**Existing G49 internal test image tag** (based on vLLM `v0.33.0`)
-
-```text
-v0.33.0-dummy-client-upstream-a3584932be86
-```
-
 - DummyClient mode (`dummy-client`)
 - Access to DFS replicas through the local `mooncake_client`
 - Batch reads split to fit the staging buffer
