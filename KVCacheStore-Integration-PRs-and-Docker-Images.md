@@ -30,6 +30,25 @@ Once the key has no readable replica, a same-key `BatchPut` can report success w
 
 The fix is deferred. A memory-only OpLog restore test also reproduced the same write behavior on [upstream Mooncake `main` at `e6b51fa73`](https://github.com/kvcache-ai/Mooncake/commit/e6b51fa73d506b91af3c5ee1973975d238deb0b1). [Related Mooncake RFC #3321](https://github.com/kvcache-ai/Mooncake/issues/3321).
 
+
+### main (historical)
+
+> **This pull request and Docker image are incomplete.**
+
+[Mooncake PR #6250](https://github.com/kvcache-ai/Mooncake/pull/6250)
+
+**Docker image**
+
+```text
+ghcr.io/aliyun/kvcs/mooncake:pr6250-a06ce67-kvcs0.6.0
+```
+
+- Shared disk pool support through the Standard SDK
+- DFS watermark eviction ordered by last access
+- Tenant-scoped keys for reads, writes, and deletes
+
+
+
 ## vLLM Images
 
 ### v0.33.0
@@ -53,18 +72,3 @@ The image includes `linux/amd64` and `linux/arm64`. Both builds passed the impor
 ### main branch
 [vLLM PR #73810](https://github.com/vllm-project/vllm/pull/73810) tracks the change on `main`.
 
-## Mooncake main (historical)
-
-> **This pull request and Docker image are incomplete.**
-
-[Mooncake PR #6250](https://github.com/kvcache-ai/Mooncake/pull/6250)
-
-**Docker image**
-
-```text
-ghcr.io/aliyun/kvcs/mooncake:pr6250-a06ce67-kvcs0.6.0
-```
-
-- Shared disk pool support through the Standard SDK
-- DFS watermark eviction ordered by last access
-- Tenant-scoped keys for reads, writes, and deletes
