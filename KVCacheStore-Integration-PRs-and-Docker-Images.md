@@ -2,7 +2,8 @@ This page tracks the integration of Alibaba Cloud KVCacheStore with Mooncake and
 
 ## Docker image tag conventions
 
-Use `<component-version>` for releases and `pr<PR-number>-<commit-prefix>` for PR builds, with optional `-kvcs<libkvcs-version>` and `-<arch>` suffixes.
+- **Release** `<component-version>[-kvcs<libkvcs-version>][-<arch>]`
+- **PR build** `pr<PR-number>-<commit-prefix>[-kvcs<libkvcs-version>][-<arch>]`
 
 ## Mooncake v0.3.14
 
