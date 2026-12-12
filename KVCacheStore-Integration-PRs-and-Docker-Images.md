@@ -31,6 +31,8 @@ v0.33.0-dummy-client-upstream-a3584932be86
 
 ## Mooncake main (historical)
 
+> **This pull request and Docker image are incomplete.**
+
 [Mooncake PR #6250](https://github.com/kvcache-ai/Mooncake/pull/6250)
 
 **Docker image**
