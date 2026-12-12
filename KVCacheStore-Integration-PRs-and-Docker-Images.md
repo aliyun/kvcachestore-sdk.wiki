@@ -5,6 +5,8 @@ This page tracks the integration of Alibaba Cloud KVCacheStore with Mooncake and
 - **Release** `<component-version>[-kvcs<libkvcs-version>][-<arch>]`
 - **PR build (new tags)** `<component-version>-pr<PR-number>-<commit-prefix>[-kvcs<libkvcs-version>][-<arch>]`
 
+For example, a release tag is `0.3.14-kvcs0.6.0` and a PR build tag would be `0.3.14-pr6345-8d6d172c-kvcs0.6.0`.
+
 ## Mooncake v0.3.14
 
 [Mooncake PR #6345](https://github.com/kvcache-ai/Mooncake/pull/6345)
