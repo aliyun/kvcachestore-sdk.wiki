@@ -13,8 +13,6 @@ For example, a release tag is `0.3.14-kvcs0.6.0` and a PR build tag would be `0.
 
 [Mooncake PR #6345](https://github.com/kvcache-ai/Mooncake/pull/6345)
 
-**Docker image**
-
 ```text
 ghcr.io/aliyun/kvcs/mooncake:pr6345-8d6d172c-kvcs0.6.0
 ```
@@ -35,13 +33,16 @@ The fix is deferred. A memory-only OpLog restore test also reproduced the same w
 ## vLLM Images
 
 ### v0.33.0
+
+
 [vLLM PR #73828](https://github.com/vllm-project/vllm/pull/73828) targets `releases/v0.33.0`.
 
-**GHCR test image for PR #73828** (vLLM `v0.33.0`)
 
 ```text
 ghcr.io/aliyun/kvcs/vllm:0.33.0-pr73828-b2f3382c
 ```
+
+
 
 The image includes `linux/amd64` and `linux/arm64`. Both builds passed the import smoke test and mocked DummyClient initialization and batch splitting checks. [Validation run](https://github.com/aliyun/kvcachestore-sdk/actions/runs/48970165300)
 
