@@ -7,7 +7,7 @@ This page tracks the integration of Alibaba Cloud KVCacheStore with Mooncake and
 **Docker image**
 
 ```text
-ghcr.nju.edu.cn/aliyun/kvcs/mooncake:pr6345-8d6d172c-kvcs0.6.0
+ghcr.io/aliyun/kvcs/mooncake:pr6345-8d6d172c-kvcs0.6.0
 ```
 
 - Shared disk pool support through the Standard SDK
@@ -36,7 +36,7 @@ v0.33.0-dummy-client-upstream-a3584932be86
 **Docker image**
 
 ```text
-ghcr.nju.edu.cn/aliyun/kvcs/mooncake:pr6250-a06ce67-kvcs0.6.0
+ghcr.io/aliyun/kvcs/mooncake:pr6250-a06ce67-kvcs0.6.0
 ```
 
 - Shared disk pool support through the Standard SDK
