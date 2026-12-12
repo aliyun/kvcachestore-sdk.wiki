@@ -1,3 +1,5 @@
+This page tracks the integration of Alibaba Cloud KVCacheStore with Mooncake and vLLM. It records the pull request, Docker image or test tag, and key changes for each build so you can choose an image for integration testing.
+
 ## Mooncake v0.3.14
 
 [Mooncake PR #6345](https://github.com/kvcache-ai/Mooncake/pull/6345)
