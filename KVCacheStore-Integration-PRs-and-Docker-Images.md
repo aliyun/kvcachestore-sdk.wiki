@@ -22,6 +22,12 @@ ghcr.io/aliyun/kvcs/mooncake:pr6345-8d6d172c-kvcs0.6.0
 - Mountpoint selection by index in the Low Level SDK (defaults to `0`)
 - OpLog-based failover recovery and watermark-driven reclamation
 
+### Known issue with same-key refill after OpLog failover
+
+After a Mooncake Master failover, a restored memory replica can retain `COMPLETE` status while it waits for the original RealClient to remount its segment. If the key has no readable replica, a same-key `BatchPut` can report success without writing data because `PutStart` returns `OBJECT_ALREADY_EXISTS`. KVCS watermark eviction can expose this when it removes the last readable replica.
+
+The fix is deferred. Reproduced with the PR #6345 amd64 build above and with memory replicas only on [upstream Mooncake `main` at `e6b51fa73`](https://github.com/kvcache-ai/Mooncake/commit/e6b51fa73d506b91af3c5ee1973975d238deb0b1). [Related Mooncake RFC #3321](https://github.com/kvcache-ai/Mooncake/issues/3321).
+
 ## vLLM DummyClient
 
 [vLLM PR #73828](https://github.com/vllm-project/vllm/pull/73828) targets `releases/v0.33.0`.
