@@ -1,5 +1,42 @@
-| 模块 | PR | Docker 镜像 | New features |
-| --- | --- | --- | --- |
-| Mooncake v0.3.14 | [Mooncake #6345](https://github.com/kvcache-ai/Mooncake/pull/6345) | `ghcr.nju.edu.cn/aliyun/kvcs/mooncake:pr6345-8d6d172c-kvcs0.6.0` | Shared disk pool support through the Standard SDK, tenant-scoped and versioned storage keys, Low Level SDK mountpoint selection by index (defaults to `0`), and OpLog-based failover recovery and watermark-driven reclamation |
-| ~~Mooncake main~~ | [~~Mooncake #6250~~](https://github.com/kvcache-ai/Mooncake/pull/6250) | ~~`ghcr.nju.edu.cn/aliyun/kvcs/mooncake:pr6250-a06ce67-kvcs0.6.0`~~ | ~~Shared disk pool support through the Standard SDK, DFS watermark eviction ordered by last access, and tenant-scoped keys for reads, writes, and deletes~~ |
-| vLLM DummyClient（G49 测试镜像，基于 v0.33.0） | vLLM #73810 | 内网测试 tag `v0.33.0-dummy-client-upstream-a3584932be86` | DummyClient mode (`dummy-client`), access to DFS replicas through the local `mooncake_client`, and batch reads split to fit the staging buffer |
+## Mooncake v0.3.14
+
+[Mooncake PR #6345](https://github.com/kvcache-ai/Mooncake/pull/6345)
+
+**Docker image**
+
+```text
+ghcr.nju.edu.cn/aliyun/kvcs/mooncake:pr6345-8d6d172c-kvcs0.6.0
+```
+
+- Shared disk pool support through the Standard SDK
+- Tenant-scoped and versioned storage keys
+- Mountpoint selection by index in the Low Level SDK (defaults to `0`)
+- OpLog-based failover recovery and watermark-driven reclamation
+
+## vLLM DummyClient
+
+vLLM PR #73810
+
+**G49 internal test image tag** (based on vLLM `v0.33.0`)
+
+```text
+v0.33.0-dummy-client-upstream-a3584932be86
+```
+
+- DummyClient mode (`dummy-client`)
+- Access to DFS replicas through the local `mooncake_client`
+- Batch reads split to fit the staging buffer
+
+## Mooncake main (historical)
+
+[Mooncake PR #6250](https://github.com/kvcache-ai/Mooncake/pull/6250)
+
+**Docker image**
+
+```text
+ghcr.nju.edu.cn/aliyun/kvcs/mooncake:pr6250-a06ce67-kvcs0.6.0
+```
+
+- Shared disk pool support through the Standard SDK
+- DFS watermark eviction ordered by last access
+- Tenant-scoped keys for reads, writes, and deletes
