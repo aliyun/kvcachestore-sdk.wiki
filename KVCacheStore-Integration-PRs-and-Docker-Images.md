@@ -11,7 +11,7 @@ For example, a release tag is `0.3.14-kvcs0.6.0` and a PR build tag would be `0.
 
 ### v0.3.14
 
-[Mooncake PR #6345](https://github.com/kvcache-ai/Mooncake/pull/6345)
+[Mooncake PR #6345](https://github.com/kvcache-ai/Mooncake/pull/6345) targets v0.3.14
 
 ```text
 ghcr.io/aliyun/kvcs/mooncake:pr6345-8d6d172c-kvcs0.6.0
