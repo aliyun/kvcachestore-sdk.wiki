@@ -52,6 +52,18 @@ ghcr.io/aliyun/kvcs/mooncake:pr6250-a06ce67-kvcs0.6.0
 
 ## vLLM Images
 
+### v0.34.0
+
+[vLLM PR #73967](https://github.com/vllm-project/vllm/pull/73967) targets `releases/v0.34.0`. The [Docker build](https://github.com/aliyun/kvcachestore-sdk/actions/runs/49074901656) for [`4118c190`](https://github.com/vllm-project/vllm/commit/4118c19016caaf2a2c1fd2cf91f4c54e7472874b) passed the import smoke test on `linux/amd64` and `linux/arm64`.
+
+```text
+ghcr.io/aliyun/kvcs/vllm:0.34.0-pr73967-4118c190
+```
+
+Set `"mode": "dummy-client"` in the Mooncake Store configuration to forward requests to a local `mooncake_client`. The worker splits batch reads and writes to fit the staging buffer.
+
+An amd64 test with Mooncake 0.3.14 and registered CPU buffers read back four 3 MiB objects through an 8 MiB staging buffer. With DFS-only replicas on the POSIX backend, all bytes matched and the client's DFS read counter increased by 12 MiB.
+
 ### v0.33.0
 
 
