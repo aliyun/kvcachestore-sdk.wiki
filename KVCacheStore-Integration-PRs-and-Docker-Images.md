@@ -5,22 +5,23 @@ This page tracks the integration of Alibaba Cloud KVCacheStore with Mooncake and
 - **Release** `<component-version>[-kvcs<libkvcs-version>][-<arch>]`
 - **PR build (new tags)** `<component-version>-pr<PR-number>-<commit-prefix>[-kvcs<libkvcs-version>][-<arch>]`
 
-For example, a release tag is `0.3.14-kvcs0.6.0` and a PR build tag would be `0.3.14-pr6345-8d6d172c-kvcs0.6.0`.
+For example, a release tag is `0.3.14-kvcs0.6.0` and a PR build tag is `0.3.14-pr6345-f86c33cc-kvcs0.6.0`.
 
 ## Mooncake 
 
 ### v0.3.14
 
-[Mooncake PR #6345](https://github.com/kvcache-ai/Mooncake/pull/6345) targets v0.3.14
+[Mooncake PR #6345](https://github.com/kvcache-ai/Mooncake/pull/6345) targets `release/v0.3.14`. The [Docker build](https://github.com/aliyun/kvcachestore-sdk/actions/runs/49057005476) for [`f86c33cc`](https://github.com/kvcache-ai/Mooncake/commit/f86c33cc6e6ad6596752d610d01d30d0e3e977ca) includes `linux/amd64` and `linux/arm64`.
 
 ```text
-ghcr.io/aliyun/kvcs/mooncake:pr6345-8d6d172c-kvcs0.6.0
+ghcr.io/aliyun/kvcs/mooncake:0.3.14-pr6345-f86c33cc-kvcs0.6.0
 ```
 
 - Shared disk pool support through the Standard SDK
 - Tenant-scoped and versioned storage keys
 - Mountpoint selection by index in the Low Level SDK (defaults to `0`)
 - OpLog-based failover recovery and watermark-driven reclamation
+- When KVCS returns `OBJECT_NOT_FOUND` during `BatchGet`, the client sends the original user key and tenant separately. The Master removes the stale DFS replica only if its ID still matches, so a retry can refill the key without invalidating a newer replica.
 
 #### Known issue with same-key refill after OpLog failover
 
