@@ -1,6 +1,13 @@
-- [KVCacheStore End-to-End Integration](https://github.com/aliyun/kvcachestore-sdk/wiki)
-  - [External HiCache backend — SGLang v0.5.20](https://github.com/aliyun/kvcachestore-sdk/wiki/Mooncake-KVCS-SGLang-and-vLLM#4-部署-sglang-0520)
-  - Patched images
-    - [vLLM v0.34.0](https://github.com/aliyun/kvcachestore-sdk/wiki/KVCacheStore-Integration-PRs-and-Docker-Images#v0340)
-    - [vLLM v0.33.0](https://github.com/aliyun/kvcachestore-sdk/wiki/KVCacheStore-Integration-PRs-and-Docker-Images#v0330)
-  - [External connector — vLLM v0.34.0 (development preview)](https://github.com/aliyun/kvcachestore-sdk/wiki/Mooncake-KVCS-SGLang-and-vLLM#5-部署-vllm-0340)
+- [Choose an engine version](https://github.com/aliyun/kvcachestore-sdk/wiki)
+- SGLang
+  - v0.5.20
+    - [Mooncake master托管KVCS index 接入 KVCacheStore](https://github.com/aliyun/kvcachestore-sdk/wiki/SGLang-v0.5.20-KVCacheStore-with-Mooncake)
+- vLLM
+  - v0.34.0
+    - [Patched Mooncake Store connector](https://github.com/aliyun/kvcachestore-sdk/wiki/vLLM-v0.34.0-Patched-Mooncake-Store-Connector)
+    - [External Mooncake connector](https://github.com/aliyun/kvcachestore-sdk/wiki/vLLM-v0.34.0-External-Mooncake-Connector)
+  - v0.33.0
+    - [Patched Mooncake Store connector](https://github.com/aliyun/kvcachestore-sdk/wiki/vLLM-v0.33.0-Patched-Mooncake-Store-Connector)
+- Reference
+  - [Mooncake setup for the vLLM external connector](https://github.com/aliyun/kvcachestore-sdk/wiki/Mooncake-KVCS-SGLang-and-vLLM#2-部署架构)
+  - [Integration PRs and Docker images](https://github.com/aliyun/kvcachestore-sdk/wiki/KVCacheStore-Integration-PRs-and-Docker-Images)
