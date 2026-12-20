@@ -1,5 +1,3 @@
-# KVCacheStore End-to-End Integration
-
 This wiki describes the recommended ways to integrate SGLang or vLLM with KVCacheStore. Choose your upstream release to find the matching images, setup steps, and what has been validated.
 
 ## SGLang
