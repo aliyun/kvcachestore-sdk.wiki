@@ -1,6 +1,4 @@
-# Mooncake master托管KVCS index 接入 KVCacheStore
-
-## 方案简介
+ ## 方案简介
 
 下文以社区 [SGLang v0.5.20](https://github.com/sgl-project/sglang/releases/tag/v0.5.20) 为例，使用其自带的 Mooncake HiCache 后端。HiCache 把缓存读写交给 Mooncake RealClient，由 RealClient 通过 EFC 访问 KVCacheStore。
 
