@@ -126,10 +126,15 @@ exec python3 -m sglang.launch_server \
 
 ## 6. 整体 TTFT
 
-在 200K Token 长上下文场景下，先将前缀缓存写入 KVCacheStore，再重放相同前缀的请求。整体 TTFT 从客户端发出请求计时，到收到首个输出 Token 为止；仅统计从 KVCacheStore 恢复缓存的请求，不计本地缓存命中。
+以下结果来自 8×NVIDIA H20、DeepSeek-V4.1-Flash、基于 SGLang `v0.5.23` 的混合缓存构建，使用本页的 Mooncake Index `0.3.13`（`26094220`）及 KVCacheStore SDK `0.4.7`。与上方部署示例不同，实测使用 Mooncake TCP、HiCache `wait_complete`，不分配 Mooncake 内存缓存段。
+
+全长预热后，串行测试三组不同的 **202,819 token** 输入。每组先全量重算并等待缓存写入完成，再清理引擎的 GPU 和主机缓存，重放相同输入。TTFT 从客户端发出流式请求计时，到收到第一个实际输出 token 为止。
 
 | 场景 | P50（ms） | 平均值（ms） | P95（ms） |
-| --- | --- | --- | --- |
-| KVCacheStore 命中 | | | |
+| --- | ---: | ---: | ---: |
+| 全量重算（同轮输入） | 59,483.0 | 59,483.8 | 59,494.6 |
+| **KVCacheStore 回读** | **1,166.2** | **1,133.8** | **1,169.4** |
+
+三轮回读 TTFT 分别为 1,065.6、1,166.2、1,169.8 ms；每轮 GPU 和主机缓存均零命中，经 EFC 实际从 KVCacheStore 读取缓存，命中 **202,752 token（99.967%）**，只重算 **67 token**。P95 是三个样本的线性插值，不代表生产尾延迟。三轮首 token 均与全量重算一致，但后续 token 存在差异；这组数据仅用于评估 TTFT，不作为输出一致性结论。
 
 [返回推理引擎版本索引](https://github.com/aliyun/kvcachestore-sdk/wiki)
